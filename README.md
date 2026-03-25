@@ -1,44 +1,58 @@
 # node-jws
-日本語のREADMEはこちらです: [README.ja.md](README.ja.md)
 
-An implementation of [JSON Web Signatures](http://self-issued.info/docs/draft-ietf-jose-json-web-signature.html).
+Implementation of JSON Web Signatures
 
-## Features
-- Supports multiple signing algorithms including HMAC, RSA, ECDSA, and more
-- Provides both synchronous and streaming APIs for signing and verifying
-- Able to handle encrypted private keys
+**Live demo**: https://code4fukui.github.io/node-jws/
 
-## Usage
-### Install
-```bash
-$ npm install jws
-```
+**Version**: 4.0.0
 
-### Sign
-```js
-const signature = jws.sign({
-  header: { alg: 'HS256' },
-  payload: 'h. jon benjamin',
-  secret: 'has a van',
-});
-```
+## Technology Stack
 
-### Verify
-```js
-const valid = jws.verify(signature, 'HS256', 'has a van');
-```
+**Node.js / NPM Packages:**
 
-### Streaming
-```js
-const signer = jws.createSign({
-  header: { alg: 'RS256' },
-  privateKey: privateKeyStream,
-  payload: payloadStream,
-});
-signer.on('done', function(signature) {
-  // ...
-});
-```
+- `jwa@^2.0.0`
+- `safe-buffer@^5.0.1`
+- `semver@^5.1.0`
+- `tape@~2.14.0`
+
+
+## Project Structure
+
+- `lib/` — Shared libraries and utilities
+
+## Installation & Setup
+
+### Prerequisites
+
+- Node.js (v16 or higher)
+- Npm
+
+### Steps
+
+1. Clone the repository
+
+   ```bash
+   git clone https://github.com/code4fukui/node-jws.git
+   cd node-jws
+   ```
+
+2. Install dependencies
+
+   ```bash
+   npm install
+   ```
+
+3. Run the project
+
+
+## Available Commands
+
+- `npm run test` — make test
+
+## Contributing
+
+Contributions are welcome. Please open an issue or pull request on GitHub.
 
 ## License
-This project is licensed under the [MIT License](LICENSE).
+
+MIT License. See [LICENSE](./LICENSE) for details.
